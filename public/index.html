@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторная работа №3 — Вариант 1</title>
+</head>
+<body>
+    <h2>Вычисление суммы и произведения диапазона [L; U]</h2>
+    
+    <label>Нижняя граница (L): <input type="number" id="inputL" value="1"></label><br><br>
+    <label>Верхняя граница (U): <input type="number" id="inputU" value="5"></label><br><br>
+    <button onclick="sendData()">Вычислить</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        async function sendData() {
+            const L = document.getElementById('inputL').value;
+            const U = document.getElementById('inputU').value;
+            const resultEl = document.getElementById('result');
+
+            const response = await fetch(`/calculate?L=${encodeURIComponent(L)}&U=${encodeURIComponent(U)}`);
+            const data = await response.json();
+
+            if (!response.ok) {
+                resultEl.style.color = 'red';
+                resultEl.textContent = `Ошибка: ${data.error}`;
+            } else {
+                resultEl.style.color = 'green';
+                resultEl.textContent = `Сумма: ${data.sum}, Произведение: ${data.product}`;
+            }
+        }
+    </script>
+</body>
+</html>
