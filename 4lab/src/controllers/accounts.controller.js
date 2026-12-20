@@ -49,8 +49,8 @@ function make(role, label) {
     const id = crypto.randomUUID();
     await db.query(
       `INSERT INTO photostudio.accounts (id, email, password_hash, full_name, phone, role, email_confirmed)
-       VALUES (@id, @email, @hash, @full_name, @phone, @role, 1)`,
-      { id, email, hash: bcrypt.hashSync(password, 10), full_name, phone: phone ?? null, role });
+       VALUES (@id, @email, @hash, @full_name, @phone, @role, @confirmed)`,
+      { id, email, hash: bcrypt.hashSync(password, 10), full_name, phone: phone ?? null, role, confirmed: 1 });
     res.status(201).json(await find(id));
   }
 

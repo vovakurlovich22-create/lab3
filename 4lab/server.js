@@ -7,7 +7,8 @@ const routes = require('./src/routes/api.routes');
 const { spec, writeOpenapiFile } = require('./src/config/swagger');
 
 const app = express();
-app.set('trust proxy', false);
+// за прокси Render реальный IP клиента передаётся в X-Forwarded-For
+app.set('trust proxy', process.env.DATABASE_URL ? 1 : false);
 app.use(express.json({ limit: '100kb' }));
 
 // Автогенерация openapi.yaml и интерактивная документация (Swagger UI)

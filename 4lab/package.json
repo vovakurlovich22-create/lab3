@@ -1,7 +1,7 @@
 {
   "name": "trpo-photostudio",
   "version": "1.0.0",
-  "description": "Лабораторная работа №4: серверное ПО информационной системы «Фотостудия» (Node.js + Express + MS SQL Server)",
+  "description": "Лабораторные работы №4–5: серверное ПО информационной системы «Фотостудия» (Node.js + Express + MS SQL Server / PostgreSQL на Render)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -9,11 +9,13 @@
     "test": "node test/smoke.test.js"
   },
   "license": "ISC",
+  "engines": { "node": ">=18" },
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "dotenv": "^16.4.5",
     "express": "^4.19.2",
     "mssql": "^10.0.2",
+    "pg": "^8.13.1",
     "swagger-ui-express": "^5.0.1",
     "yaml": "^2.5.0"
   }

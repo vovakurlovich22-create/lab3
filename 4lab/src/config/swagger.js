@@ -367,10 +367,10 @@ const spec = {
   info: {
     title: 'API информационной системы «Фотостудия»',
     version: '1.0.0',
-    description: 'Серверное ПО ИС «Фотостудия» (лабораторная работа №4, ТРПО). Аутентификация — заголовок X-User-Id (UUID из POST /auth/login). ' +
+    description: 'Серверное ПО ИС «Фотостудия» (лабораторные работы №4–5, ТРПО). Аутентификация — заголовок X-User-Id (UUID из POST /auth/login). ' +
       'Роли: GUEST, USER, OPERATOR, ADMIN. Ограничение: 30 запросов в минуту на клиента (429). Ошибки возвращаются в формате {"error":{"code","message"}}.',
   },
-  servers: [{ url: 'http://localhost:3000/api/v1', description: 'Локальный сервер' }],
+  servers: [{ url: '/api/v1', description: 'Текущий сервер (локальный или облачный Render)' }],
   tags: ['Auth', 'Account', 'Halls', 'Services', 'Bookings', 'Users', 'Operators', 'Statistics'].map((name) => ({ name })),
   paths,
   components: { schemas, parameters },

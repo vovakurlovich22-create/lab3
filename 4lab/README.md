@@ -31,3 +31,12 @@ npm start
 | USER | petrova@photostudio.example | User12345! | 44444444-4444-4444-8444-444444444402 |
 
 Порядок работы: `POST /auth/login` → взять `user_id` → передавать в заголовке `X-User-Id`.
+
+## Лабораторная работа №5: облачное развёртывание (Render + PostgreSQL)
+
+- Если задана переменная окружения `DATABASE_URL`, `src/config/db.js` подключается к PostgreSQL и при первом запуске
+  выполняет `db/schema.pg.sql` и `db/seed.pg.sql`; без неё работает локальный MS SQL Server.
+- Порт берётся из `process.env.PORT`; Swagger UI — `/api-docs`, спецификация — `/openapi.json`.
+- Развёртывание: Render → New → Blueprint → репозиторий (файл `render.yaml` в корне) либо вручную:
+  PostgreSQL + Web Service с Root Directory `4lab`, Build `npm install`, Start `node server.js`, переменная `DATABASE_URL`.
+- Локальная проверка на PostgreSQL: `DATABASE_URL=postgresql://user:pass@localhost:5432/photostudio npm start`.
